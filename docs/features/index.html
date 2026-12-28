@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTG Print ke agle features</title>
+<meta name="claude:search" content="A pick-list of features that could be added next to the OTG Print Android app, which prints PDFs and photos to a USB printer over an OTG cable. Each feature has a short description in Hinglish, a size of work and which printer it applies to. The reader ticks the ones they want, adds a note and saves the selection, while a phone mock-up of the app beside the list shows where each chosen feature would appear. A feature menu, roadmap chooser or wishlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one reading column of grouped rows; a bar pinned to the bottom carries the count and Save. */
+  --paper: #f4f6fa;
+  --sheet: #ffffff;
+  --ink: #16202e;
+  --muted: #5a6779;
+  --line: #d6dce6;
+  --accent: #1e5aa8;
+  --accent-soft: #dfe9f7;
+  --on-accent: #ffffff;
+  --small: #1f7a4d;
+  --medium: #8a5a00;
+  --large: #a3323a;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #10151d; --sheet: #19212d; --ink: #e8edf5; --muted: #9aa7ba; --line: #2c3848;
+    --accent: #7fb0f0; --accent-soft: #1f3350; --on-accent: #0c1422;
+    --small: #6fd0a0; --medium: #e6b55a; --large: #f0898f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10151d; --sheet: #19212d; --ink: #e8edf5; --muted: #9aa7ba; --line: #2c3848;
+  --accent: #7fb0f0; --accent-soft: #1f3350; --on-accent: #0c1422;
+  --small: #6fd0a0; --medium: #e6b55a; --large: #f0898f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 16px 170px; display: flex; flex-direction: column; gap: 28px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 28px; min-width: 0; order: 2; }
+.side { order: 1; min-width: 0; }
+.side h2 { margin-bottom: 4px; }
+.side .hint { font-size: 0.875rem; color: var(--muted); margin-bottom: 12px; }
+@media (min-width: 640px) {
+  .cols { grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; }
+  .col { order: 1; }
+  .side { order: 2; position: sticky; top: 16px; }
+}
+@media (min-width: 960px) {
+  .cols { grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; }
+}
+/* The phone shows the app's own colours, whatever theme this page is in. */
+.phone { --m-bg: #fcf7fd; --m-card: #eef1f6; --m-ink: #1b1b20; --m-muted: #5b6270; --m-line: #c3c8d2; --m-accent: #1e5aa8; --m-tonal: #d9e6f7; --m-on: #ffffff; --m-new: #c2410c;
+  width: 100%; max-width: 320px; margin: 0 auto; border: 8px solid #20242c; border-radius: 34px; background: var(--m-bg); color: var(--m-ink); overflow: hidden; font-size: 12px; line-height: 1.35; }
+.phone.dark { --m-bg: #121418; --m-card: #1d222b; --m-ink: #e9ecf2; --m-muted: #a0a8b6; --m-line: #3a4250; --m-accent: #8ab4f0; --m-tonal: #253a57; --m-on: #0d1522; --m-new: #fb923c; }
+.screen { height: min(560px, calc(100vh - 290px)); min-height: 320px; overflow-y: auto; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.m-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.m-title { font-size: 17px; font-weight: 700; }
+.m-link { color: var(--m-accent); font-weight: 600; }
+.m-banner { background: var(--m-tonal); border-radius: 10px; padding: 7px 10px; }
+.m-card { background: var(--m-card); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+.m-h { color: var(--m-muted); font-weight: 600; }
+.m-strong { font-size: 13px; font-weight: 600; }
+.m-muted { color: var(--m-muted); }
+.m-warn { color: var(--m-new); font-weight: 600; }
+.m-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.m-btn { border: 1px solid var(--m-line); border-radius: 999px; padding: 4px 10px; background: transparent; }
+.m-btn.tonal { background: var(--m-tonal); border-color: transparent; font-weight: 600; }
+.m-btn.on { background: var(--m-tonal); border-color: var(--m-accent); }
+.m-new { position: relative; outline: 2px solid var(--m-new); outline-offset: 1px; }
+.m-tagnew { font-size: 9px; font-weight: 700; color: var(--m-new); letter-spacing: .04em; }
+.m-dot { width: 8px; height: 8px; border-radius: 50%; background: #2e9e5b; flex: none; }
+.m-page { background: #fff; border: 1px solid var(--m-line); aspect-ratio: 210 / 297; width: 70%; margin: 0 auto; padding: 10% 9%; display: grid; gap: 4%; align-content: start; }
+.m-page.grid2 { grid-template-columns: 1fr 1fr; } 
+.m-page i { display: block; height: 3px; background: #b9bec8; border-radius: 2px; }
+.m-page i.short { width: 55%; }
+.m-page b { display: block; border: 1px solid #b9bec8; aspect-ratio: 210 / 297; }
+.m-print { background: var(--m-accent); color: var(--m-on); border-radius: 999px; padding: 9px; text-align: center; font-weight: 700; }
+h1 { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 0.875rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.group { display: flex; flex-direction: column; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.item { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; }
+.item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.item:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.item input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
+.name { font-weight: 600; }
+.desc { color: var(--muted); font-size: 0.94rem; margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font-size: 0.78rem; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--sheet); }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.s-small { background: var(--small); } .s-medium { background: var(--medium); } .s-large { background: var(--large); }
+.tag.size { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.caution { font-size: 0.86rem; margin-top: 6px; color: var(--large); }
+label.notelabel { font-weight: 600; display: block; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 84px; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--sheet); border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.bar-in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.count { flex: 1 1 180px; min-width: 0; }
+.count strong { font-family: var(--font-display); font-size: 1.1rem; }
+.status { font-size: 0.875rem; color: var(--muted); }
+.status.ok { color: var(--small); } .status.bad { color: var(--large); }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-weight: 600; border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--accent); }
+button.primary { background: var(--accent); color: var(--on-accent); }
+button.ghost { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+#copybox { display: none; margin-top: 10px; }
+#copybox.show { display: block; }
+@media (prefers-reduced-motion: no-preference) { .item { transition: background-color .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>OTG Print mein aage kya jod sakte hain</h1>
+    <p class="lead">Jo feature chahiye us par tick lagaiye, phir neeche Save dabaiye. Uske baad chat mein bas likh dijiye ki chun liya, main wahi banana shuru kar dunga.</p>
+    <div class="legend" aria-label="Kaam kitna bada hai">
+      <span><i class="dot s-small"></i> Chhota kaam</span>
+      <span><i class="dot s-medium"></i> Darmiyana kaam</span>
+      <span><i class="dot s-large"></i> Bada kaam</span>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <div id="groups"></div>
+      <section>
+        <label class="notelabel" for="note">Kuch aur chahiye jo list mein nahi hai?</label>
+        <textarea id="note" placeholder="Yahan apni baat likhiye (zaroori nahi)"></textarea>
+      </section>
+    </div>
+    <aside class="side" aria-label="App ka design">
+      <h2>App ka design</h2>
+      <p class="hint" id="mockhint">Abhi app aisi dikhti hai. Tick lagate hi naya feature yahan narangi ghere mein dikhega.</p>
+      <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
+    </aside>
+  </div>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="count">
+      <strong id="count">0 feature chune</strong>
+      <div class="status" id="status" role="status">Tick lagakar chuniye.</div>
+    </div>
+    <div class="buttons">
+      <button type="button" class="ghost" id="copy">List copy karein</button>
+      <button type="button" class="primary" id="save">Save karein</button>
+    </div>
+  </div>
+  <div class="bar-in"><textarea id="copybox" readonly aria-label="Chuni hui list"></textarea></div>
+</div>
+
+<script>
+const GROUPS = [
+  ["Print ko aasan aur bharosemand banana", [
+    {id:"bg-print", name:"App band karne par bhi print chalta rahe", desc:"Print shuru karke doosri app khol sakte hain. Upar notification mein dikhega kitna ho gaya.", size:"medium", on:"Dono printer"},
+    {id:"printer-alerts", name:"Printer ki dikkat saaf batana", desc:"Paper khatam, paper atak gaya ya dhakkan khula ho to app seedha bata de.", size:"medium", on:"Dono printer"},
+    {id:"history", name:"Pichhle print dobara nikalna", desc:"Haal ke prints ki list, ek tap mein wahi file wahi setting se dobara.", size:"small", on:"Dono printer"},
+    {id:"remember", name:"Har printer ki setting yaad rakhna", desc:"Paper size, colour aur baaki pasand agli baar apne aap wahi rahe.", size:"small", on:"Dono printer"}
+  ]],
+  ["Aur tarah ki cheezein print karna", [
+    {id:"text-note", name:"App mein likhkar print", desc:"Chhota note, application ya list app mein hi type karke print.", size:"small", on:"Dono printer"},
+    {id:"merge", name:"Kai PDF aur photo ek saath", desc:"Alag alag files chunkar ek hi baar mein, apni marzi ke kram mein print.", size:"small", on:"Dono printer"},
+    {id:"camera-copy", name:"Camera se photocopy", desc:"Kisi kagaz ki photo kheechiye, app use seedha aur saaf karke print kar de.", size:"medium", on:"Dono printer"},
+    {id:"web", name:"Web page print", desc:"Chrome se Share karke ya link daalkar poora web page print.", size:"medium", on:"Dono printer"},
+    {id:"office", name:"Word, Excel, PowerPoint files", desc:"DOCX, XLSX, PPTX seedha print.", size:"large", on:"Dono printer", caution:"Android mein inhe kholne ka apna tareeka nahi hai. Layout asli jaisa laana mushkil hai, pehle jaanch karni padegi."}
+  ]],
+  ["Page par jamaana", [
+    {id:"n-up", name:"Ek kagaz par 2 ya 4 page", desc:"Kagaz bachane ke liye kai page chhote karke ek sheet par.", size:"small", on:"Dono printer"},
+    {id:"duplex", name:"Dono taraf print (haath se palatkar)", desc:"Pehle ek taraf ke page chhapenge, phir app batayegi kagaz kaise palatkar wapas lagana hai.", size:"medium", on:"Dono printer"},
+    {id:"id-photo", name:"Passport photo aur ID card", desc:"Ek photo ki kai copy ek sheet par, ya Aadhaar jaisa card aage-peechhe ek hi page par asli size mein.", size:"medium", on:"Dono printer"},
+    {id:"photo-edit", name:"Photo kaatna, ghumana, roshni badalna", desc:"Print se pehle photo ko crop, rotate aur halka-gehra karna.", size:"medium", on:"Dono printer"},
+    {id:"margins", name:"Margin aur size apni marzi se", desc:"Kinare kitne chhodne hain aur page kitne percent bada ya chhota ho, khud tay karna.", size:"small", on:"Dono printer"},
+    {id:"poster", name:"Poster print", desc:"Ek badi tasveer ko kai A4 page par baantkar chhapna, jinhe jodkar poster ban jaye.", size:"medium", on:"Dono printer"}
+  ]],
+  ["Print ki quality", [
+    {id:"epson-quality", name:"Epson: Draft, Normal, High aur photo paper", desc:"Jaldi wala halka print ya photo paper par behtar print chunna.", size:"medium", on:"Sirf Epson", caution:"Kaun se option chalenge yeh printer ke model par nirbhar hai, aapke Epson par aazmakar pakka hoga."},
+    {id:"epson-borderless", name:"Epson: bina kinare wali photo", desc:"Photo paper par kinare tak poori photo.", size:"medium", on:"Sirf Epson", caution:"Har Epson model yeh nahi karta, pehle aapke printer par jaanchna hoga."},
+    {id:"hp-toner", name:"HP: toner bachat aur gehrapan", desc:"Toner bachane wala mode, aur print kitna gehra ho uska level.", size:"small", on:"Sirf HP M1005"}
+  ]],
+  ["Aur printer aur printer ke kaam", [
+    {id:"thermal", name:"Bill wala thermal printer", desc:"58mm ya 80mm receipt printer par bill ya parchi chhapna.", size:"medium", on:"Naya printer"},
+    {id:"more-printers", name:"Koi aur printer jodna", desc:"Canon, Brother, doosre HP ya Epson. Model bataiye, uska driver banega.", size:"large", on:"Naya printer", caution:"Har model ka kaam alag hai, aur kuch printer ki bhasha khuli nahi hoti."},
+    {id:"epson-care", name:"Epson: nozzle check aur head cleaning", desc:"Print mein lakeerein aayen to app se hi jaanch aur safai chalana.", size:"medium", on:"Sirf Epson"},
+    {id:"hp-scan", name:"HP M1005 se scan phone mein", desc:"Printer ke scanner se kagaz scan karke phone mein PDF ya photo.", size:"large", on:"Sirf HP M1005", caution:"Scanner ki bhasha alag hai. Ho payega ya nahi, yeh pehle jaanchna padega."}
+  ]],
+  ["App khud", [
+    {id:"hindi", name:"Hindi bhasha", desc:"App ki poori likhawat Hindi mein, English ke saath badalne ka option.", size:"small", on:"App"},
+    {id:"dark", name:"Dark mode", desc:"Phone dark mode mein ho to app bhi gehre rang mein.", size:"small", on:"App"},
+    {id:"release", name:"Pakki (final) APK", desc:"Chhoti aur tez APK, apne signature ke saath, taaki doosron ko dena ya Play Store par daalna aasan ho.", size:"small", on:"App"}
+  ]]
+];
+const SIZE_LABEL = {small: "Chhota kaam", medium: "Darmiyana kaam", large: "Bada kaam"};
+const ALL = GROUPS.flatMap(g => g[1]);
+const KNOWN = new Set(ALL.map(f => f.id));
+
+let state = {sel: [], note: ""};
+let db = null;
+let touched = false;
+const $ = id => document.getElementById(id);
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function build() {
+  const root = $("groups");
+  root.style.display = "flex"; root.style.flexDirection = "column"; root.style.gap = "28px";
+  for (const [title, items] of GROUPS) {
+    const sec = el("section", "group");
+    sec.append(el("h2", null, title));
+    const list = el("div", "list");
+    for (const f of items) {
+      const row = el("label", "item");
+      const box = el("input");
+      box.type = "checkbox"; box.id = "f-" + f.id; box.value = f.id;
+      box.addEventListener("change", () => {
+        touched = true;
+        state.sel = ALL.filter(x => $("f-" + x.id).checked).map(x => x.id);
+        refresh("Badlaav save nahi hua hai.");
+      });
+      const body = el("div");
+      body.append(el("div", "name", f.name), el("div", "desc", f.desc));
+      if (f.caution) body.append(el("div", "caution", f.caution));
+      const tags = el("div", "tags");
+      const size = el("span", "tag size");
+      size.append(el("i", "dot s-" + f.size), document.createTextNode(SIZE_LABEL[f.size]));
+      tags.append(size, el("span", "tag", f.on));
+      body.append(tags);
+      row.append(box, body);
+      list.append(row);
+    }
+    sec.append(list);
+    root.append(sec);
+  }
+  $("note").addEventListener("input", e => { touched = true; state.note = e.target.value; setStatus("Badlaav save nahi hua hai."); });
+  $("save").addEventListener("click", save);
+  $("copy").addEventListener("click", copy);
+}
+
+function apply() {
+  for (const f of ALL) $("f-" + f.id).checked = state.sel.includes(f.id);
+  if ($("note").value !== state.note) $("note").value = state.note;
+  refresh();
+}
+
+const HI = {
+  "OTG Print": "OTG प्रिंट", "History": "पिछले प्रिंट", "Printer": "प्रिंटर", "Epson printer": "Epson प्रिंटर", "Ready": "तैयार",
+  "Printer type": "प्रिंटर का प्रकार", "Auto: Epson inkjet": "अपने आप: Epson इंकजेट", "Out of paper": "काग़ज़ ख़त्म है",
+  "Nozzle check": "नोज़ल जाँच", "Head cleaning": "हेड सफ़ाई", "Scan": "स्कैन", "Bill printer": "बिल प्रिंटर", "Add printer": "प्रिंटर जोड़ें",
+  "What to print": "क्या प्रिंट करना है", "Choose PDF": "PDF चुनें", "Choose photos": "फ़ोटो चुनें", "Write a note": "लिखकर प्रिंट",
+  "Camera copy": "कैमरा से कॉपी", "Web page": "वेब पेज", "Word / Excel": "Word / Excel", "Add more files": "और फ़ाइलें जोड़ें",
+  "ID / passport photo": "ID / पासपोर्ट फ़ोटो", "Poster": "पोस्टर", "Edit photo": "फ़ोटो बदलें", "Page 1 of 2": "पेज 1 / 2",
+  "Settings": "सेटिंग", "Paper": "काग़ज़", "Copies": "कॉपी", "Colour": "रंग", "Black & white": "ब्लैक एंड व्हाइट",
+  "Size on paper": "काग़ज़ पर साइज़", "Fit whole page": "पूरा पेज", "Fill the paper": "काग़ज़ भरें", "Pages per sheet": "एक काग़ज़ पर पेज",
+  "Two-sided": "दोनों तरफ़", "Off": "बंद", "On": "चालू", "Margins and scale": "मार्जिन और साइज़", "Quality": "क्वालिटी",
+  "Draft": "ड्राफ़्ट", "Normal": "नॉर्मल", "High": "हाई", "Photo paper": "फ़ोटो पेपर", "Borderless": "बिना किनारे",
+  "Toner save": "टोनर बचत", "Darkness": "गहरापन", "Print 2 sheets": "2 पेज प्रिंट करें", "Printing in background: 40%": "पीछे प्रिंट चल रहा है: 40%",
+  "Settings remembered for this printer": "इस प्रिंटर की सेटिंग याद है", "NEW": "नया"
+};
+
+/** Draws the phone: the app as it is today, plus a marked spot for every ticked feature. */
+function drawMock() {
+  const has = id => state.sel.includes(id);
+  const hindi = has("hindi");
+  const t = k => (hindi && HI[k]) || k;
+  const mk = (cls, text) => el("div", cls, text == null ? null : t(text));
+  const btn = (text, isNew, extra) => { const b = el("span", "m-btn" + (extra ? " " + extra : "") + (isNew ? " m-new" : ""), t(text)); return b; };
+  const row = (...kids) => { const r = mk("m-row"); r.append(...kids); return r; };
+  const label = (text, isNew) => { const r = mk("m-row"); r.append(el("span", "m-strong", t(text))); if (isNew) r.append(el("span", "m-tagnew", t("NEW"))); return r; };
+  const card = (title, ...kids) => { const c = mk("m-card"); c.append(mk("m-h", title), ...kids.filter(Boolean)); return c; };
+
+  $("phone").classList.toggle("dark", has("dark"));
+  const screen = $("screen");
+  const keep = screen.scrollTop;
+  screen.textContent = "";
+
+  const top = mk("m-top");
+  top.append(mk("m-title", "OTG Print"));
+  if (has("history")) top.append(el("span", "m-link m-new", t("History")));
+  screen.append(top);
+  if (has("bg-print")) screen.append(el("div", "m-banner m-new", t("Printing in background: 40%")));
+
+  const status = mk("m-row");
+  status.append(el("i", "m-dot"), el("span", "m-strong", t("Epson printer")), el("span", "m-muted", t("Ready")));
+  const extras = [];
+  if (has("epson-care")) extras.push(btn("Nozzle check", true), btn("Head cleaning", true));
+  if (has("hp-scan")) extras.push(btn("Scan", true));
+  if (has("thermal")) extras.push(btn("Bill printer", true));
+  if (has("more-printers")) extras.push(btn("Add printer", true));
+  screen.append(card("Printer",
+    status,
+    has("printer-alerts") ? el("div", "m-warn m-new", t("Out of paper")) : null,
+    label("Printer type"), row(btn("Auto: Epson inkjet")),
+    extras.length ? row(...extras) : null,
+    has("remember") ? el("div", "m-muted m-new", t("Settings remembered for this printer")) : null));
+
+  const more = [];
+  for (const [id, text] of [["text-note", "Write a note"], ["camera-copy", "Camera copy"], ["web", "Web page"], ["office", "Word / Excel"],
+    ["merge", "Add more files"], ["id-photo", "ID / passport photo"], ["poster", "Poster"], ["photo-edit", "Edit photo"]]) {
+    if (has(id)) more.push(btn(text, true, "tonal"));
+  }
+  const page = el("div", "m-page" + (has("n-up") ? " grid2" : ""));
+  if (has("n-up")) for (let i = 0; i < 4; i++) page.append(el("b"));
+  else for (let i = 0; i < 9; i++) page.append(el("i", i % 3 === 2 ? "short" : null));
+  const pageNo = el("div", "m-muted", t("Page 1 of 2"));
+  pageNo.style.textAlign = "center";
+  screen.append(card("What to print",
+    row(btn("Choose PDF", false, "tonal"), btn("Choose photos", false, "tonal")),
+    more.length ? row(...more) : null,
+    el("div", "m-muted", "report.pdf  ·  2"), page, pageNo));
+
+  const settings = [label("Paper"), row(btn("A4")), label("Copies"), row(btn("−"), el("span", "m-strong", "1"), btn("+")),
+    label("Colour"), row(btn("Colour", false, "on"), btn("Black & white")),
+    label("Size on paper"), row(btn("Fit whole page", false, "on"), btn("Fill the paper"))];
+  if (has("n-up")) settings.push(label("Pages per sheet", true), row(btn("1"), btn("2"), btn("4", false, "on")));
+  if (has("duplex")) settings.push(label("Two-sided", true), row(btn("Off", false, "on"), btn("On")));
+  if (has("margins")) settings.push(label("Margins and scale", true), row(btn("3 mm"), btn("100%")));
+  if (has("epson-quality")) settings.push(label("Quality", true), row(btn("Draft"), btn("Normal", false, "on"), btn("High"), btn("Photo paper")));
+  if (has("epson-borderless")) settings.push(label("Borderless", true), row(btn("Off", false, "on"), btn("On")));
+  if (has("hp-toner")) settings.push(label("Toner save", true), row(btn("Off", false, "on"), btn("On")), label("Darkness", true), row(btn("1"), btn("3", false, "on"), btn("5")));
+  screen.append(card("Settings", ...settings));
+
+  screen.append(mk("m-print", "Print 2 sheets"));
+  screen.scrollTop = keep;
+
+  const shown = state.sel.filter(id => id !== "release").length;
+  $("mockhint").textContent = shown
+    ? "Narangi ghere wali cheezein aapke chune hue features hain. Yeh sirf andaaza hai, asli design banate waqt behtar hoga."
+    : "Abhi app aisi dikhti hai. Tick lagate hi naya feature yahan narangi ghere mein dikhega.";
+}
+
+function refresh(msg) {
+  drawMock();
+  const n = state.sel.length;
+  $("count").textContent = n + (n === 1 ? " feature chuna" : " feature chune");
+  if (msg) setStatus(msg);
+}
+
+function setStatus(text, kind) {
+  const s = $("status");
+  s.textContent = text;
+  s.className = "status" + (kind ? " " + kind : "");
+}
+
+function listText() {
+  const names = ALL.filter(f => state.sel.includes(f.id)).map(f => "- " + f.name);
+  let t = "OTG Print mein yeh features chahiye:\n" + (names.length ? names.join("\n") : "(abhi kuch nahi chuna)");
+  if (state.note.trim()) t += "\n\nAur: " + state.note.trim();
+  return t;
+}
+
+async function save() {
+  if (!db) { setStatus("Yahan save nahi ho pa raha. 'List copy karein' dabakar list chat mein paste kar dijiye.", "bad"); return; }
+  $("save").disabled = true;
+  setStatus("Save ho raha hai…");
+  try {
+    await db.doc("selection/current").set({
+      ids: state.sel,
+      names: ALL.filter(f => state.sel.includes(f.id)).map(f => f.name),
+      note: state.note,
+      savedAt: new Date().toISOString()
+    });
+    touched = false;
+    setStatus("Save ho gaya. Ab chat mein likhiye: chun liya.", "ok");
+  } catch (e) {
+    setStatus("Save nahi hua. Dobara dabaiye, ya list copy karke chat mein paste kijiye.", "bad");
+  }
+  $("save").disabled = false;
+}
+
+async function copy() {
+  const text = listText();
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus("List copy ho gayi. Chat mein paste kar dijiye.", "ok");
+  } catch (e) {
+    const box = $("copybox");
+    box.value = text; box.classList.add("show"); box.focus(); box.select();
+    setStatus("Neeche ki list ko chunkar copy kijiye aur chat mein paste kar dijiye.");
+  }
+}
+
+async function connect() {
+  const timer = setTimeout(() => { if (!db) setStatus("Save abhi jud nahi paya. 'List copy karein' se bhi kaam chal jayega."); }, 10000);
+  try {
+    db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+    if (!db) { clearTimeout(timer); setStatus("Tick lagakar chuniye, phir 'List copy karein' dabaiye."); return; }
+    const snap = await db.doc("selection/current").get();
+    clearTimeout(timer);
+    if (snap.exists && !touched) {
+      const v = snap.data() || {};
+      state = {sel: (Array.isArray(v.ids) ? v.ids : []).filter(id => KNOWN.has(id)), note: typeof v.note === "string" ? v.note : ""};
+      apply();
+      setStatus("Aapka pichhla chunaav dikh raha hai.", "ok");
+    }
+  } catch (e) {
+    clearTimeout(timer);
+    db = null;
+    setStatus("Save abhi jud nahi paya. 'List copy karein' se bhi kaam chal jayega.");
+  }
+}
+
+function start(saved) {
+  build();
+  if (saved && Array.isArray(saved.sel)) {
+    state = {sel: saved.sel.filter(id => KNOWN.has(id)), note: typeof saved.note === "string" ? saved.note : ""};
+    touched = saved.touched === true;
+  }
+  apply();
+  connect();
+}
+
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({sel: state.sel, note: state.note, touched}));
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>

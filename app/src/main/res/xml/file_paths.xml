@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where a camera app may save the photo it takes for us, and where a downloaded update waits for the installer. -->
+<paths>
+    <cache-path name="print" path="print/" />
+    <cache-path name="updates" path="updates/" />
+</paths>
